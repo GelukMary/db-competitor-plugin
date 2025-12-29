@@ -1,0 +1,320 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "国产数据库竞品分析插件",
+    "description": "采集达梦、金仓、虚谷等国产数据库厂商的官网动态、招标信息、社区热度，生成竞品分析报告",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://your-server-domain.com/api",
+      "description": "生产环境"
+    },
+    {
+      "url": "http://localhost:8000/api",
+      "description": "本地开发"
+    }
+  ],
+  "paths": {
+    "/collect": {
+      "post": {
+        "operationId": "collectAllData",
+        "summary": "采集所有竞品数据",
+        "description": "一键采集三家厂商的官网动态、招标信息、社区排名",
+        "responses": {
+          "200": {
+            "description": "采集成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollectResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vendor/{vendor_id}": {
+      "get": {
+        "operationId": "getVendorInfo",
+        "summary": "获取指定厂商信息",
+        "description": "获取单个厂商的最新动态",
+        "parameters": [
+          {
+            "name": "vendor_id",
+            "in": "path",
+            "required": true,
+            "description": "厂商标识: dameng(达梦), kingbase(金仓), xugu(虚谷)",
+            "schema": {
+              "type": "string",
+              "enum": ["dameng", "kingbase", "xugu"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "获取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendorInfo"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bidding/search": {
+      "get": {
+        "operationId": "searchBidding",
+        "summary": "搜索招标信息",
+        "description": "按关键词搜索相关招标公告",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "description": "搜索关键词",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "description": "搜索最近N天，默认30天",
+            "schema": {
+              "type": "integer",
+              "default": 30
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "搜索成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/BiddingItem"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/daily": {
+      "get": {
+        "operationId": "generateDailyReport",
+        "summary": "生成每日报告",
+        "description": "采集数据并生成Markdown格式的日报",
+        "responses": {
+          "200": {
+            "description": "报告生成成功",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/weekly": {
+      "get": {
+        "operationId": "generateWeeklyReport",
+        "summary": "生成每周报告",
+        "description": "基于历史数据生成周度分析报告",
+        "responses": {
+          "200": {
+            "description": "报告生成成功",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analysis/market-share": {
+      "get": {
+        "operationId": "getMarketAnalysis",
+        "summary": "市场份额分析",
+        "description": "基于招标数据估算各厂商市场份额",
+        "responses": {
+          "200": {
+            "description": "分析成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketAnalysis"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CollectResult": {
+        "type": "object",
+        "properties": {
+          "collect_time": {
+            "type": "string",
+            "description": "采集时间"
+          },
+          "official_news": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VendorInfo"
+            }
+          },
+          "bidding_info": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BiddingItem"
+            }
+          },
+          "community_ranking": {
+            "type": "object",
+            "description": "社区排名数据"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "VendorInfo": {
+        "type": "object",
+        "properties": {
+          "vendor": {
+            "type": "string",
+            "description": "厂商名称"
+          },
+          "vendor_key": {
+            "type": "string",
+            "description": "厂商标识"
+          },
+          "crawl_time": {
+            "type": "string",
+            "description": "采集时间"
+          },
+          "news": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewsItem"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "采集状态"
+          }
+        }
+      },
+      "NewsItem": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "新闻标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "新闻链接"
+          },
+          "date": {
+            "type": "string",
+            "description": "发布日期"
+          },
+          "source": {
+            "type": "string",
+            "description": "来源"
+          }
+        }
+      },
+      "BiddingItem": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "公告标题"
+          },
+          "url": {
+            "type": "string",
+            "description": "公告链接"
+          },
+          "buyer": {
+            "type": "string",
+            "description": "采购单位"
+          },
+          "date": {
+            "type": "string",
+            "description": "发布日期"
+          },
+          "amount": {
+            "type": "number",
+            "description": "金额（万元）"
+          },
+          "winner": {
+            "type": "string",
+            "description": "中标厂商"
+          },
+          "notice_type": {
+            "type": "string",
+            "enum": ["bidding", "winning", "unknown"],
+            "description": "公告类型"
+          },
+          "vendor": {
+            "type": "string",
+            "description": "相关厂商"
+          }
+        }
+      },
+      "MarketAnalysis": {
+        "type": "object",
+        "properties": {
+          "analysis_time": {
+            "type": "string",
+            "description": "分析时间"
+          },
+          "data_period": {
+            "type": "string",
+            "description": "数据周期"
+          },
+          "by_vendor": {
+            "type": "object",
+            "description": "按厂商的份额分析"
+          },
+          "by_industry": {
+            "type": "object",
+            "description": "按行业的分布分析"
+          },
+          "total_projects": {
+            "type": "integer",
+            "description": "项目总数"
+          },
+          "total_amount": {
+            "type": "number",
+            "description": "总金额"
+          }
+        }
+      }
+    }
+  }
+}

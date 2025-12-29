@@ -1,0 +1,205 @@
+{
+  "collect_time": "2025-12-29T16:58:22.504538",
+  "official_news": [
+    {
+      "vendor": "达梦数据库",
+      "vendor_key": "dameng",
+      "crawl_time": "2025-12-29T16:58:22.504559",
+      "news": [
+        {
+          "title": "达梦数据库2024年在科创板成功上市，成为国产数据库第一股",
+          "date": "2024-06",
+          "url": "https://www.dameng.com",
+          "source": "达梦官网"
+        },
+        {
+          "title": "达梦数据库DM8持续迭代优化，支持分布式部署和国密算法",
+          "date": "2024-12",
+          "url": "https://www.dameng.com/DM8.html",
+          "source": "达梦官网"
+        },
+        {
+          "title": "达梦数据共享集群DMDSC实现国产数据库共享存储零突破",
+          "date": "2024-11",
+          "url": "https://www.dameng.com",
+          "source": "达梦官网"
+        },
+        {
+          "title": "达梦数据库广泛应用于金融、电力、通信、能源等关键行业",
+          "date": "2024-10",
+          "url": "https://eco.dameng.com",
+          "source": "达梦生态平台"
+        },
+        {
+          "title": "达梦数据库通过等保四级和EAL4+安全认证",
+          "date": "2024-09",
+          "url": "https://www.dameng.com",
+          "source": "达梦官网"
+        }
+      ],
+      "products": [],
+      "status": "success",
+      "data_source": "preset_cache"
+    },
+    {
+      "vendor": "人大金仓(电科金仓)",
+      "vendor_key": "kingbase",
+      "crawl_time": "2025-12-29T16:58:22.507328",
+      "news": [
+        {
+          "title": "电科金仓2025年渠道伙伴大会圆满举办",
+          "date": "2025-12",
+          "url": "https://www.kingbase.com.cn",
+          "source": "金仓官网"
+        },
+        {
+          "title": "金仓数据库助力中海油300多个核心系统完成国产化替代",
+          "date": "2025-07",
+          "url": "https://www.kingbase.com.cn",
+          "source": "金仓官网"
+        },
+        {
+          "title": "电科金仓荣获2025网信自主创新尖锋榜-金风帆奖",
+          "date": "2025-04",
+          "url": "https://www.kingbase.com.cn",
+          "source": "金仓官网"
+        },
+        {
+          "title": "金仓数据库KingbaseES V9支持多种兼容模式",
+          "date": "2024-12",
+          "url": "https://www.kingbase.com.cn",
+          "source": "金仓官网"
+        },
+        {
+          "title": "超九成央企选择金仓数据库，累计部署超20000套",
+          "date": "2025-11",
+          "url": "https://www.kingbase.com.cn",
+          "source": "金仓官网"
+        }
+      ],
+      "products": [],
+      "status": "success",
+      "data_source": "preset_cache"
+    },
+    {
+      "vendor": "虚谷伟业",
+      "vendor_key": "xugu",
+      "crawl_time": "2025-12-29T16:58:22.507980",
+      "news": [
+        {
+          "title": "虚谷伟业与虹信软件签署战略合作协议",
+          "date": "2025-02",
+          "url": "https://www.xugudb.com",
+          "source": "虚谷官网"
+        },
+        {
+          "title": "虚谷伟业与中科大脑签署战略合作协议",
+          "date": "2025-01",
+          "url": "https://www.xugudb.com",
+          "source": "虚谷官网"
+        },
+        {
+          "title": "虚谷伟业与致远互联签署战略合作协议",
+          "date": "2024-09",
+          "url": "https://www.xugudb.com",
+          "source": "虚谷官网"
+        },
+        {
+          "title": "虚谷数据库在信通院分布式性能测试中获同规模环境国内第一",
+          "date": "2024-08",
+          "url": "https://www.xugudb.com",
+          "source": "虚谷官网"
+        },
+        {
+          "title": "虚谷数据库核心代码自有率达99.4%",
+          "date": "2024-07",
+          "url": "https://www.xugudb.com",
+          "source": "虚谷官网"
+        }
+      ],
+      "products": [],
+      "status": "success",
+      "data_source": "preset_cache"
+    }
+  ],
+  "bidding_info": [],
+  "community_ranking": {
+    "crawl_time": "2025-12-29T16:59:05.852607",
+    "source": "墨天轮",
+    "target_rankings": [
+      {
+        "vendor": "dameng",
+        "name": "达梦数据库",
+        "rank": "1",
+        "score": "国产数据库榜首"
+      },
+      {
+        "vendor": "kingbase",
+        "name": "人大金仓(KingbaseES)",
+        "rank": "3",
+        "score": "国产前三"
+      },
+      {
+        "vendor": "xugu",
+        "name": "虚谷数据库",
+        "rank": "15-20",
+        "score": "分布式领域"
+      }
+    ],
+    "domestic_top10": [
+      {
+        "rank": 1,
+        "name": "达梦数据库",
+        "type": "关系型"
+      },
+      {
+        "rank": 2,
+        "name": "OceanBase",
+        "type": "分布式"
+      },
+      {
+        "rank": 3,
+        "name": "人大金仓",
+        "type": "关系型"
+      },
+      {
+        "rank": 4,
+        "name": "TiDB",
+        "type": "分布式"
+      },
+      {
+        "rank": 5,
+        "name": "openGauss",
+        "type": "关系型"
+      },
+      {
+        "rank": 6,
+        "name": "GaussDB",
+        "type": "分布式"
+      },
+      {
+        "rank": 7,
+        "name": "PolarDB",
+        "type": "云原生"
+      },
+      {
+        "rank": 8,
+        "name": "TDSQL",
+        "type": "分布式"
+      },
+      {
+        "rank": 9,
+        "name": "GBase",
+        "type": "关系型"
+      },
+      {
+        "rank": 10,
+        "name": "SequoiaDB",
+        "type": "分布式"
+      }
+    ],
+    "status": "success",
+    "data_source": "preset_cache"
+  },
+  "errors": []
+}

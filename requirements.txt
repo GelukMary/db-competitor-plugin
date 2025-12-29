@@ -1,0 +1,25 @@
+# DB Competitor Analysis Plugin Dependencies
+
+# Web Framework
+fastapi==0.109.0
+uvicorn==0.27.0
+
+# HTTP Requests
+requests==2.31.0
+
+# HTML Parser (using Python built-in html.parser, no lxml needed)
+beautifulsoup4==4.12.3
+
+# Date Utils
+python-dateutil==2.8.2
+
+# Optional: For live crawling (uncomment to enable)
+# pip install playwright && playwright install chromium
+# playwright==1.40.0
+
+# Browser Automation (optional, for real-time crawling)
+# Uncomment below line to enable Playwright support:
+# playwright==1.40.0
+
+# Browser Automation (for JS-rendered sites)
+playwright==1.40.0
